@@ -1,4 +1,3 @@
-/Users/pussy/.zprofile:6: no such file or directory: /opt/homebrew/bin/brew
 name: cybOS CI
 
 on:
@@ -17,6 +16,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Check build inputs and Swift compiler arguments
+        run: python3 scripts/tests/test_build_inputs.py
 
       - name: Restore pinned ecosystem components
         run: python3 scripts/bootstrap_components.py
@@ -82,11 +84,8 @@ jobs:
       - name: Compile AVKit player Intel
         run: swiftc -target x86_64-apple-macos11 macos/CybOSPlayer.swift -o /tmp/cybos-player-intel -framework AppKit -framework AVKit -framework AVFoundation
 
-      - name: Compile CoreBluetooth advertiser ARM64
-        run: swiftc -target arm64-apple-macos11 macos/CybOSBLEAdvertiser.swift -o /tmp/cybOS-ble-arm64 -framework CoreBluetooth
-
-      - name: Compile CoreBluetooth advertiser Intel
-        run: swiftc -target x86_64-apple-macos11 macos/CybOSBLEAdvertiser.swift -o /tmp/cybOS-ble-x86_64 -framework CoreBluetooth
+      - name: Compile CoreBluetooth advertiser for both architectures
+        run: bash scripts/build_ble_macos.sh /tmp
 
       - name: Verify universal packaging
         run: |

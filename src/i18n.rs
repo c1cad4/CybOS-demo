@@ -1,4 +1,3 @@
-/Users/pussy/.zprofile:6: no such file or directory: /opt/homebrew/bin/brew
 //! Local, deterministic UI translations. User content is never sent for translation.
 use eframe::egui;
 use std::sync::OnceLock;
