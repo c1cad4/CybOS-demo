@@ -29,8 +29,7 @@ lipo -create "target/aarch64-apple-darwin/release/cybos" "target/x86_64-apple-da
 chmod +x "$APP/Contents/MacOS/cybos"
 
 echo "Building universal CoreBluetooth helper..."
-swiftc -arch arm64 macos/CybOSBLEAdvertiser.swift -o "$BUILD/cybOS-ble-arm64" -framework CoreBluetooth
-swiftc -arch x86_64 macos/CybOSBLEAdvertiser.swift -o "$BUILD/cybOS-ble-x86_64" -framework CoreBluetooth
+bash scripts/build_ble_macos.sh "$BUILD"
 lipo -create "$BUILD/cybOS-ble-arm64" "$BUILD/cybOS-ble-x86_64" -output "$APP/Contents/MacOS/cybOS-ble-advertiser"
 chmod +x "$APP/Contents/MacOS/cybOS-ble-advertiser"
 

@@ -18,6 +18,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Check build inputs and Swift compiler arguments
+        run: python3 scripts/tests/test_build_inputs.py
+
       - name: Restore pinned ecosystem components
         run: python3 scripts/bootstrap_components.py
 
@@ -64,11 +67,8 @@ jobs:
       - name: macOS Intel release build
         run: cargo build --release --target x86_64-apple-darwin
 
-      - name: Compile CoreBluetooth advertiser ARM64
-        run: swiftc -arch arm64 macos/CybOSBLEAdvertiser.swift -o /tmp/cybOS-ble-arm64 -framework CoreBluetooth
-
-      - name: Compile CoreBluetooth advertiser Intel
-        run: swiftc -arch x86_64 macos/CybOSBLEAdvertiser.swift -o /tmp/cybOS-ble-x86_64 -framework CoreBluetooth
+      - name: Compile CoreBluetooth advertiser for both architectures
+        run: bash scripts/build_ble_macos.sh /tmp
 
       - name: Verify universal packaging
         run: |
